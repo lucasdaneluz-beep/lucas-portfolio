@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option 3 — Packaging (spec-label palette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Archivo:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ---------------------------------------------------------------
+     OPTION 3 — PACKAGING / SPEC LABEL
+     Colour comes from FMCG packaging logic rather than tech: a bone
+     ground, an ink line system, and three flat spot colours used as
+     STRUCTURE (bands, colourways, labels) — never as glow or emphasis.
+     Condensed display type, mono for the information panel, square edges.
+     --------------------------------------------------------------- */
+
+  :root {
+    --bone: #f1e8d6;
+    --bone-2: #e6dac4;
+    --ink: #14100c;
+    --red: #b93a22;
+    --mustard: #d9a227;
+    --green: #2c4a3b;
+
+    --display: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
+    --body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'Roboto Mono', ui-monospace, monospace;
+
+    --pad: clamp(20px, 4.5vw, 52px);
+    --rule: 1px solid var(--ink);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bone);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .mono {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  /* ---------------- COLOUR STRIPE (the packaging band) ---------------- */
+  .stripe {
+    height: 9px;
+    background: linear-gradient(90deg,
+      var(--red) 0 25%,
+      var(--mustard) 25% 50%,
+      var(--green) 50% 75%,
+      var(--ink) 75% 100%);
+  }
+
+  /* ---------------- NAV ---------------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bone);
+    border-bottom: var(--rule);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 58px;
+  }
+  .mark {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: border-color .15s;
+  }
+  .nav-links a:hover { border-color: var(--ink); }
+
+  /* ---------------- HERO ---------------- */
+  .hero { padding: clamp(36px, 6vw, 72px) 0 clamp(40px, 6vw, 72px); }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: end;
+  }
+
+  .eyebrow {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: clamp(18px, 2.5vw, 30px);
+    color: var(--ink);
+  }
+  .eyebrow .swatch {
+    width: 26px; height: 26px;
+    background: var(--red);
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(56px, 11vw, 158px);
+    line-height: 0.82;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .role {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(20px, 2.6vw, 34px);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin: 14px 0 0;
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+    display: inline-block;
+  }
+
+  .statement {
+    font-size: clamp(17px, 1.5vw, 20px);
+    line-height: 1.45;
+    max-width: 46ch;
+    margin: clamp(22px, 3vw, 32px) 0 0;
+  }
+  .statement strong { font-weight: 600; }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: clamp(24px, 3.5vw, 36px);
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 18px;
+    border: 1.5px solid var(--ink);
+    transition: background .15s, color .15s;
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn:hover { background: var(--ink); color: var(--bone); }
+  .btn-solid { background: var(--ink); color: var(--bone); }
+  .btn-solid:hover { background: var(--red); border-color: var(--red); }
+
+  /* ---------------- SPEC PANEL (back-of-pack) ---------------- */
+  .spec {
+    border: 1.5px solid var(--ink);
+    background: var(--bone);
+  }
+  .spec-head {
+    background: var(--ink);
+    color: var(--bone);
+    padding: 9px 14px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .spec dl { margin: 0; }
+  .spec dl > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(20,16,12,0.22);
+  }
+  .spec dl > div:last-child { border-bottom: 0; }
+  .spec dt {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: rgba(20,16,12,0.62);
+    align-self: center;
+  }
+  .spec dd {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    text-align: right;
+  }
+  .spec .live { color: var(--red); }
+
+  /* ---------------- SECTION HEADS ---------------- */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: clamp(24px, 3vw, 36px);
+  }
+  .section-head h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(26px, 3.4vw, 46px);
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  /* ---------------- IMPACT BAND (solid spot colour) ---------------- */
+  .impact {
+    background: var(--red);
+    color: var(--bone);
+    padding: clamp(40px, 6vw, 72px) 0;
+  }
+  .impact .section-head { border-color: rgba(241,232,214,0.55); }
+  .impact .mono { color: rgba(241,232,214,0.8); }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .impact-cell {
+    padding: clamp(18px, 2.4vw, 28px) clamp(16px, 2vw, 26px);
+    border-left: 1px solid rgba(241,232,214,0.35);
+  }
+  .impact-cell:first-child { border-left: 0; padding-left: 0; }
+  .impact-num {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 4.6vw, 66px);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    display: block;
+    margin-bottom: 14px;
+  }
+  .impact-what {
+    font-size: 15px;
+    margin: 0 0 12px;
+    max-width: 20ch;
+    color: rgba(241,232,214,0.92);
+  }
+
+  /* ---------------- COLOURWAY RANGE ---------------- */
+  .range { padding: clamp(48px, 7vw, 84px) 0 0; }
+
+  .range-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1.5px solid var(--ink);
+  }
+  .panel {
+    padding: clamp(18px, 2vw, 26px);
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1.5px solid var(--ink);
+  }
+  .panel:last-child { border-right: 0; }
+  .panel .code {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: auto;
+  }
+  .panel h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(19px, 1.9vw, 25px);
+    line-height: 0.98;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    margin: 28px 0 10px;
+  }
+  .panel p {
+    font-size: 13.5px;
+    line-height: 1.42;
+    margin: 0;
+    opacity: 0.85;
+  }
+  .p-red    { background: var(--red);    color: var(--bone); }
+  .p-must   { background: var(--mustard);color: var(--ink); }
+  .p-green  { background: var(--green);  color: var(--bone); }
+  .p-ink    { background: var(--ink);    color: var(--bone); }
+
+  /* ---------------- WORK LIST ---------------- */
+  .work { padding: clamp(48px, 7vw, 84px) 0; }
+  .work-row {
+    display: grid;
+    grid-template-columns: 60px 1fr auto auto;
+    gap: 20px;
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--ink);
+    text-decoration: none;
+    transition: background .15s;
+  }
+  .work-row:first-of-type { border-top: 1px solid var(--ink); }
+  .work-row:hover { background: var(--bone-2); }
+  .work-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(24px, 3vw, 42px);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+  }
+  .work-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    padding: 5px 9px;
+    white-space: nowrap;
+  }
+  .work-arrow { font-size: 18px; }
+
+  /* ---------------- FOOTER ---------------- */
+  footer {
+    background: var(--ink);
+    color: var(--bone);
+    padding: clamp(32px, 5vw, 56px) 0;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr auto;
+    gap: 32px;
+    align-items: end;
+  }
+  footer h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(26px, 3.6vw, 46px);
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+    max-width: 18ch;
+  }
+  footer a { text-decoration: none; }
+  .foot-link {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(241,232,214,0.5);
+    padding-bottom: 3px;
+  }
+  .foot-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(241,232,214,0.6);
+    line-height: 2;
+  }
+  .barcode {
+    width: 130px;
+    height: 40px;
+    background: repeating-linear-gradient(90deg,
+      var(--bone) 0 2px, transparent 2px 5px,
+      var(--bone) 5px 6px, transparent 6px 11px,
+      var(--bone) 11px 14px, transparent 14px 17px,
+      var(--bone) 17px 18px, transparent 18px 23px);
+  }
+
+  .prototype-tag {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 99;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone);
+    background: rgba(20,16,12,0.88);
+    padding: 6px 10px;
+    pointer-events: none;
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; align-items: start; }
+    .range-grid { grid-template-columns: repeat(2, 1fr); }
+    .panel:nth-child(2) { border-right: 0; }
+    .panel:nth-child(1), .panel:nth-child(2) { border-bottom: 1.5px solid var(--ink); }
+    .impact-grid { grid-template-columns: 1fr; }
+    .impact-cell { border-left: 0; border-top: 1px solid rgba(241,232,214,0.35); padding-left: 0; padding-right: 0; }
+    .impact-cell:first-child { border-top: 0; }
+    .foot-grid { grid-template-columns: 1fr; align-items: start; }
+  }
+
+  @media (max-width: 620px) {
+    .range-grid { grid-template-columns: 1fr; }
+    .panel { border-right: 0; border-bottom: 1.5px solid var(--ink); min-height: 0; }
+    .panel:last-child { border-bottom: 0; }
+    .work-row { grid-template-columns: 40px 1fr; }
+    .work-tag, .work-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stripe"><i></i><i></i><i></i><i></i></div>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="mark" href="#">Lucas Daneluz</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="swatch"></span>
+          <span class="mono">Est. 2016 — London, GB</span>
+        </div>
+
+        <h1>Lucas<br>Daneluz</h1>
+        <p class="role">Product Manager</p>
+
+        <p class="statement">
+          Most of my work starts before anyone agrees <strong>what the problem
+          is</strong>. I try to get a team to one clear version of it, then keep
+          the roadmap small enough to actually ship. Ten years in Procurement
+          and supply chain before Product, so I still read a product problem
+          commercially.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-solid" href="#work">View case studies</a>
+          <a class="btn" href="#">About</a>
+          <a class="btn" href="#">CV</a>
+        </div>
+      </div>
+
+      <aside class="spec">
+        <div class="spec-head">
+          <span>Specification</span>
+          <span>Rev. 2026</span>
+        </div>
+        <dl>
+          <div><dt>Role</dt><dd>Product Manager</dd></div>
+          <div><dt>Last position</dt><dd>Founding PM, Platter</dd></div>
+          <div><dt>Origin</dt><dd>Procurement → Product</dd></div>
+          <div><dt>Sector</dt><dd>B2B SaaS, Supply</dd></div>
+          <div><dt>Based</dt><dd>London / Remote</dd></div>
+          <div><dt>Status</dt><dd class="live">Available</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<section class="impact">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected impact</h2>
+      <span class="mono">01 — Evidence</span>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-cell">
+        <span class="impact-num">Weeks →<br>minutes</span>
+        <p class="impact-what">Supplier data mapping</p>
+        <span class="mono">Platter</span>
+      </div>
+      <div class="impact-cell">
+        <span class="impact-num">3×</span>
+        <p class="impact-what">Loyalty engagement uplift</p>
+        <span class="mono">WalkUp</span>
+      </div>
+      <div class="impact-cell">
+        <span class="impact-num">40%</span>
+        <p class="impact-what">Faster onboarding completion</p>
+        <span class="mono">Hipen Media</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="range" id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How I work</h2>
+      <span class="mono">02 — Four colourways</span>
+    </div>
+    <div class="range-grid">
+      <article class="panel p-red">
+        <span class="code">01 / Process</span>
+        <h3>Process mapping and workflow design</h3>
+        <p>Map the current process, find the friction and design a clearer path.</p>
+      </article>
+      <article class="panel p-must">
+        <span class="code">02 / Discovery</span>
+        <h3>Discovery and prioritisation</h3>
+        <p>Use research, evidence and constraints to decide what to solve first.</p>
+      </article>
+      <article class="panel p-green">
+        <span class="code">03 / Commercial</span>
+        <h3>Commercial judgement and measurable outcomes</h3>
+        <p>Connect product decisions to revenue, savings and the measures that show progress.</p>
+      </article>
+      <article class="panel p-ink">
+        <span class="code">04 / Delivery</span>
+        <h3>Cross functional delivery</h3>
+        <p>Work with Product, engineering, Finance and Operations to get decisions shipped.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Featured work</h2>
+      <span class="mono">03 — Selected</span>
+    </div>
+
+    <a class="work-row" href="#">
+      <span class="mono">01</span>
+      <span class="work-title">Platter Onboarding</span>
+      <span class="work-tag">B2B SaaS</span>
+      <span class="work-arrow">→</span>
+    </a>
+    <a class="work-row" href="#">
+      <span class="mono">02</span>
+      <span class="work-title">Hipen Media</span>
+      <span class="work-tag">Discovery</span>
+      <span class="work-arrow">→</span>
+    </a>
+    <a class="work-row" href="#">
+      <span class="mono">03</span>
+      <span class="work-title">Westpak</span>
+      <span class="work-tag">FMCG Launch</span>
+      <span class="work-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap foot-grid">
+    <div>
+      <h2>If you're hiring, I'd like to hear about the problem.</h2>
+      <a class="foot-link" href="mailto:lucas.daneluz@gmail.com">lucas.daneluz@gmail.com →</a>
+    </div>
+    <div class="foot-meta">
+      © 2026 Lucas Daneluz<br>
+      LinkedIn / Email / CV<br>
+      London, GB
+    </div>
+    <div class="barcode" aria-hidden="true"></div>
+  </div>
+</footer>
+
+<div class="prototype-tag">Option 3 · Packaging</div>
+
+</body>
+</html>
