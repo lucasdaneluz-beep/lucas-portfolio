@@ -23,7 +23,7 @@ const Work = () => {
   }, []);
 
   return (
-    <>
+    <div className="page-wide">
       <section className="work-section reveal" id="work">
         <div className="wrap">
           <div className="work-head">
@@ -75,7 +75,7 @@ const Work = () => {
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 };
 
