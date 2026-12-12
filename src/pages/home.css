@@ -357,21 +357,9 @@
 }
 
 /* ---------------- TOP NAV (home only; Nav.tsx adds .nav-home on "/") ----------------
-   Work / Approach / About / Contact sit in the top bar. Bar content uses the
-   same container as the hero: max-width 1140px, padding 0 clamp(20px, 5vw, 56px),
-   so the left mark and right links line up with the hero's edges. */
-.nav-home .nav-inner {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 0 clamp(20px, 5vw, 56px);
-}
+   Container alignment (.nav-wide) lives in src/index.css so About, Contact and
+   Work share it. Home keeps the 26px link gap from the prototype. */
 .nav-home .nav-links { gap: 26px; }
-.nav-home .nav-mobile {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding-left: clamp(20px, 5vw, 56px);
-  padding-right: clamp(20px, 5vw, 56px);
-}
 @media (max-width: 900px) {
   .nav-home .nav-links { gap: 16px; }
 }
