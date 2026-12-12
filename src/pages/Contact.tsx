@@ -70,7 +70,7 @@ const Contact = () => {
   };
 
   return (
-    <>
+    <div className="page-wide">
       {/* HERO */}
       <section className="hero contact-page">
         <div className="hero-main">
@@ -164,7 +164,7 @@ const Contact = () => {
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 };
 
