@@ -16,7 +16,10 @@
 /* One container width so the label rails line up down the page */
 .home .wrap,
 .home .hero-main .wrap,
-.home .strengths-strip .wrap { max-width: 1140px; }
+.home .strengths-strip .wrap {
+  max-width: 1140px;
+  padding: 0 clamp(20px, 5vw, 56px);
+}
 
 /* ---------------- HERO ---------------- */
 .home .hero-main { padding: clamp(40px, 6.5vw, 88px) 0 clamp(36px, 4.5vw, 64px); }
@@ -305,29 +308,35 @@
   color: #000;
   padding: clamp(56px, 8vw, 104px) 0;
 }
+.home .cta .cta-label {
+  margin: 0 0 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.55);
+}
 .home .cta h2 {
   font-size: clamp(28px, 4.6vw, 62px);
   line-height: 0.98;
   letter-spacing: -0.035em;
-  max-width: 22ch;
+  max-width: none;
+  margin: 0;
   color: #000;
 }
-.home .cta h2 em { color: #000; }
-.home .cta h2 a {
-  display: block;
-  width: fit-content;
+.home .cta .cta-link {
+  display: inline-block;
   margin-top: 32px;
   font-family: var(--mono);
   font-size: 12px;
-  font-weight: 400;
   letter-spacing: 0.12em;
-  line-height: 1.4;
+  text-transform: uppercase;
+  text-decoration: none;
   color: #000;
   border-bottom: 2px solid #000;
   padding-bottom: 4px;
 }
-.home .cta h2 a:hover { opacity: 1; }
-.home .cta h2 a:focus-visible { outline-color: #000; }
+.home .cta .cta-link:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
 
 /* ---------------- FOOTER ---------------- */
 .home .footer-b { padding: 28px 0; }
