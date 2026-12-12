@@ -21,7 +21,7 @@ const Nav = () => {
   ];
 
   return (
-    <nav className={isHome ? "nav nav-home" : "nav"}>
+    <nav className={["nav", isHome && "nav-home", (isHome || pathname === "/work" || isAbout || isContact) && "nav-wide"].filter(Boolean).join(" ")}>
       <div className="nav-inner">
         <Link to="/" className="nav-mark">
           Lucas Daneluz — <b>Product Manager</b>
