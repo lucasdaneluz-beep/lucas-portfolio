@@ -73,6 +73,11 @@ const Index = () => {
             <div className="hero-status">
               <span className="hero-dot" />
               <span className="hero-status-label">Available — London / remote</span>
+              <div className="hero-links">
+                <a href="#work">Work</a>
+                <a href="#how">Approach</a>
+                <a href="#contact">Contact</a>
+              </div>
             </div>
             <h1 className="display">
               <span className="line">LUCAS</span>
@@ -109,25 +114,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* STRENGTHS */}
-      <section className="strengths-strip reveal">
-        <div className="wrap">
-          <div className="impact-head">
-            <h2>HOW I WORK</h2>
-            <p>Four ways I approach Product work.</p>
-          </div>
-          <div className="strengths-grid">
-            {strengths.map((strength) => (
-              <article key={strength.number} className="strength-card hover-lift">
-                <span className="strength-number">{strength.number}</span>
-                <h3>{strength.title}</h3>
-                <p>{strength.detail}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* IMPACT */}
       <section className="impact-strip reveal">
         <div className="wrap">
@@ -147,8 +133,27 @@ const Index = () => {
         </div>
       </section>
 
+      {/* STRENGTHS */}
+      <section className="strengths-strip reveal" id="how">
+        <div className="wrap">
+          <div className="impact-head">
+            <h2>HOW I WORK</h2>
+            <p>Four ways I approach Product work.</p>
+          </div>
+          <div className="strengths-grid">
+            {strengths.map((strength) => (
+              <article key={strength.number} className="strength-card hover-lift">
+                <span className="strength-number">{strength.number}</span>
+                <h3>{strength.title}</h3>
+                <p>{strength.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* WORK TEASER */}
-      <section className="work-teaser reveal">
+      <section className="work-teaser reveal" id="work">
         <div className="wrap">
           <div className="work-teaser-head">
             <h2>FEATURED WORK</h2>
@@ -184,7 +189,7 @@ const Index = () => {
       </section>
 
       {/* CTA */}
-      <section className="cta reveal">
+      <section className="cta reveal" id="contact">
         <div className="wrap">
           <h2>
             If you&apos;re hiring a <em>Product Manager</em>, I&apos;d like to hear about the problem you&apos;re stuck on.{" "}
