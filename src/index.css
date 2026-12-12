@@ -1504,3 +1504,19 @@ body { background: var(--bg); }
 .page-wide .about-hero .left {
   padding-left: max(clamp(20px, 5vw, 56px), calc((100vw - 1140px) / 2 + clamp(20px, 5vw, 56px)));
 }
+
+/* --- NAV CONTAINER (home, About, Contact, Work) ---
+   Same container as the hero: max-width 1140px, padding 0 clamp(20px, 5vw, 56px),
+   so the nav's left mark and right links line up with the page content. */
+.nav-wide .nav-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 56px);
+}
+.nav-wide .nav-mobile {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding-left: clamp(20px, 5vw, 56px);
+  padding-right: clamp(20px, 5vw, 56px);
+}
+
