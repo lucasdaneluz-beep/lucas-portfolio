@@ -1,0 +1,347 @@
+/* ==========================================================================
+   HOME PAGE ONLY — "Option 5 · Refined" layout (prototypes/option-5-refined.html)
+
+   Every selector is scoped under .home (the wrapper div in Index.tsx) so none
+   of this reaches About, Work, Contact or the case studies, which share class
+   names such as .cta, .footer-b, .hero-cta and .wrap with the home page.
+
+   Tokens come from the Monolith theme in src/index.css (--bg, --ink, --ink-dim,
+   --ink-mute, --rule, --accent, --display, --mono, --pad). Nothing is hard-coded
+   except black on the yellow closing band, which must stay black in both themes.
+
+   Accent rule: yellow is a surface (primary button, closing band) and a hover
+   state. It is no longer used for text emphasis, card gradients or card borders.
+   ========================================================================== */
+
+/* One container width so the label rails line up down the page */
+.home .wrap,
+.home .hero-main .wrap,
+.home .strengths-strip .wrap { max-width: 1140px; }
+
+/* ---------------- HERO ---------------- */
+.home .hero-main { padding: clamp(40px, 6.5vw, 88px) 0 clamp(36px, 4.5vw, 64px); }
+
+.home h1.display {
+  font-size: clamp(44px, 10vw, 142px);
+}
+
+.home .hero-role {
+  font-size: clamp(18px, 2vw, 26px);
+  margin-top: 14px;
+}
+
+/* Status line above the name; the accent's only job in the hero is this dot */
+.home .hero-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+.home .hero-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.home .hero-status-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* Two columns under a rule: statement and intro left, facts table right */
+.home .hero-copy {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  column-gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+  max-width: none;
+  margin-top: clamp(32px, 5vw, 56px);
+  padding-top: clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--rule);
+}
+.home .hero-statement {
+  font-size: clamp(20px, 2.3vw, 30px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  max-width: 28ch;
+  margin: 0 0 20px;
+}
+/* emphasis through colour temperature, not the accent */
+.home .hero-statement-accent { color: var(--ink-dim); }
+
+.home .hero-intro {
+  margin: 0 0 14px;
+  font-size: 17px;
+  max-width: 52ch;
+}
+
+.home .hero-facts { margin: 0; border-top: 1px solid var(--rule); }
+.home .hero-facts > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.home .hero-facts dt {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.home .hero-facts dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.home .hero-foot { display: block; margin-top: clamp(28px, 4vw, 44px); }
+.home .hero-actions { gap: 12px; }
+
+/* Buttons: one filled (yellow), the rest outlined. Same size, same labels. */
+.home .hero-cta,
+.home .hero-cta.secondary {
+  padding: 15px 20px;
+  font-size: 11px;
+}
+.home .hero-cta.secondary { border-color: var(--rule); }
+.home .hero-cta:hover { filter: none; background: var(--ink); border-color: var(--ink); transform: translateY(-1px); }
+.home .hero-cta.secondary:hover {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink-mute);
+}
+
+/* ---------------- SECTION RAIL ----------------
+   Narrow label column left, content right. Replaces the repeating
+   "heading / subtitle / grid" recipe without touching the markup. */
+.home .strengths-strip,
+.home .impact-strip,
+.home .work-teaser {
+  border-top: 1px solid var(--rule);
+}
+.home .strengths-strip .wrap,
+.home .impact-strip .wrap,
+.home .work-teaser .wrap {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  column-gap: clamp(24px, 5vw, 64px);
+  align-items: start;
+}
+.home .strengths-strip,
+.home .impact-strip,
+.home .work-teaser {
+  padding: clamp(48px, 7vw, 88px) 0;
+}
+
+.home .impact-head,
+.home .work-teaser-head { margin: 0; }
+.home .impact-head h2,
+.home .work-teaser-head h2 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.home .impact-head p {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 24ch;
+  color: var(--ink-mute);
+}
+
+/* ---------------- HOW I WORK: rows, not cards ---------------- */
+.home .strengths-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.home .strength-card {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  column-gap: 20px;
+  min-height: 0;
+  padding: 22px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.home .strength-card:first-child { border-top: 1px solid var(--rule); }
+.home .strength-card::before { content: none; }
+.home .strength-card:hover { background: none; border-color: var(--rule); }
+.home .strength-number {
+  grid-row: 1 / span 2;
+  margin: 0;
+  padding-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+}
+.home .strength-card:hover .strength-number { color: var(--ink); transform: none; }
+.home .strength-card h3 {
+  grid-column: 2;
+  max-width: 30ch;
+  margin-bottom: 8px;
+  font-size: clamp(18px, 1.9vw, 24px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-transform: none;
+}
+.home .strength-card p {
+  grid-column: 2;
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* ---------------- IMPACT: metric rows ---------------- */
+.home .impact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  background: none;
+  border: 0;
+}
+.home .impact-card {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: baseline;
+  min-height: 0;
+  padding: 24px 0;
+  background: none;
+  border-top: 1px solid var(--rule);
+}
+.home .impact-card:last-child { border-bottom: 1px solid var(--rule); }
+.home .impact-card:hover { background: none; }
+.home .impact-card::after { content: none; }
+.home .impact-metric {
+  grid-row: 1 / span 2;
+  margin: 0;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  transition: color .2s;
+}
+.home .impact-metric-long { font-size: clamp(26px, 3vw, 40px); line-height: 0.95; letter-spacing: -0.035em; }
+.home .impact-card:hover .impact-metric { color: var(--accent); transform: none; }
+.home .impact-card h3 {
+  grid-column: 2;
+  max-width: none;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.home .impact-card p {
+  grid-column: 2;
+  font-size: 10px;
+  color: var(--ink-mute);
+}
+
+/* ---------------- FEATURED WORK: list ---------------- */
+.home .work-teaser-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.home .work-teaser-cta {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+}
+.home .work-teaser-cta:hover { opacity: 1; color: var(--ink); }
+.home .work-teaser-list { border-top: 1px solid var(--rule); }
+.home .work-teaser-item {
+  gap: 20px;
+  padding: 24px 0;
+}
+.home .work-teaser-index { width: 46px; font-size: 11px; }
+.home .work-teaser-title {
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+/* ---------------- PERSONAL BUILD: flat band ---------------- */
+.home .personal-build { border-top: 1px solid var(--rule); }
+.home .personal-build-inner,
+.home .personal-build-inner:hover {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.home .personal-build-label { color: var(--ink-mute); letter-spacing: 0.11em; }
+.home .personal-build h2 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.05; letter-spacing: -0.025em; }
+
+/* ---------------- CLOSING BAND: the accent's one big surface ---------------- */
+.home .cta {
+  background: var(--accent);
+  color: #000;
+  padding: clamp(56px, 8vw, 104px) 0;
+}
+.home .cta h2 {
+  font-size: clamp(28px, 4.6vw, 62px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  max-width: 22ch;
+  color: #000;
+}
+.home .cta h2 em { color: #000; }
+.home .cta h2 a {
+  display: block;
+  width: fit-content;
+  margin-top: 32px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  color: #000;
+  border-bottom: 2px solid #000;
+  padding-bottom: 4px;
+}
+.home .cta h2 a:hover { opacity: 1; }
+.home .cta h2 a:focus-visible { outline-color: #000; }
+
+/* ---------------- FOOTER ---------------- */
+.home .footer-b { padding: 28px 0; }
+.home .footer-b .socials { gap: 22px; }
+.home .footer-b .socials a:hover { color: var(--ink); }
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 900px) {
+  .home .hero-copy { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .home .hero-facts > div { grid-template-columns: 1fr; gap: 4px; }
+  .home .hero-facts dd { text-align: left; }
+
+  .home .strengths-strip .wrap,
+  .home .impact-strip .wrap,
+  .home .work-teaser .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+  }
+  .home .work-teaser-head { flex-direction: row; align-items: baseline; justify-content: space-between; }
+}
+
+@media (max-width: 600px) {
+  .home .impact-card { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .home .impact-metric,
+  .home .impact-card h3,
+  .home .impact-card p { grid-column: 1; grid-row: auto; }
+}

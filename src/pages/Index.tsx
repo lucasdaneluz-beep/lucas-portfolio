@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { caseStudies } from "@/data/caseStudies";
 import HoverLiftLink from "@/components/HoverLiftLink";
+import "./home.css";
 
 const impactItems = [
   { metric: "Weeks → minutes", label: "Supplier data mapping", detail: "Platter", id: "platter-onboarding" },
@@ -64,36 +65,44 @@ const Index = () => {
   }, []);
 
   return (
-    <>
+    <div className="home">
       {/* HERO */}
       <section className="hero">
         <div className="hero-main" ref={heroMainRef}>
           <div className="wrap">
+            <div className="hero-status">
+              <span className="hero-dot" />
+              <span className="hero-status-label">Available — London / remote</span>
+            </div>
             <h1 className="display">
               <span className="line">LUCAS</span>
               <span className="line">DANELUZ</span>
             </h1>
             <p className="hero-role">Product Manager</p>
             <div className="hero-copy">
-              <p className="hero-statement">
-                Most of my work starts before anyone agrees <span className="hero-statement-accent">what the problem is</span>. I try to get a team to one clear version of it, then keep the roadmap small enough to <span className="hero-statement-accent">actually ship</span>.
-              </p>
-              <p className="hero-intro">
-                I was the Founding PM at Platter, a B2B SaaS platform for food manufacturers and wholesalers, until a restructure closed the role in November.
-              </p>
-              <p className="hero-intro hero-intro-secondary">
-                Before Product I spent ten years in Procurement and supply chain, so I still read a product problem commercially. I look at where the revenue is and where it can be created, where it can save the organisation money, how it will affect the user and how we will measure the result.
-              </p>
-              <p className="hero-availability">
-                I'm looking for a Product Manager role in London or remote.
-              </p>
+              <div>
+                <p className="hero-statement">
+                  Most of my work starts before anyone agrees <span className="hero-statement-accent">what the problem is.</span> I try to get a team to one clear version of it, then keep the roadmap small enough to actually ship.
+                </p>
+                <p className="hero-intro">
+                  I was the Founding PM at Platter, a B2B SaaS platform for food manufacturers and wholesalers, until a restructure closed the role in November.
+                </p>
+                <p className="hero-intro">
+                  Before Product I spent ten years in Procurement and supply chain, so I still read a product problem commercially — where the revenue is, where it can be created, what it saves, and how we measure the result.
+                </p>
+              </div>
+              <dl className="hero-facts">
+                <div><dt>Last role</dt><dd>Founding PM, Platter</dd></div>
+                <div><dt>Before Product</dt><dd>10 yrs Procurement</dd></div>
+                <div><dt>Focus</dt><dd>B2B SaaS, ops-heavy</dd></div>
+                <div><dt>Looking for</dt><dd>PM, Seed–Series A</dd></div>
+              </dl>
             </div>
             <div className="hero-foot">
               <div className="hero-actions">
-                <Link className="hero-cta" to="/work">View Case Studies →</Link>
-                <Link className="hero-cta secondary" to="/about">About Me →</Link>
-                <a className="hero-cta secondary" href="/Lucas_Daneluz-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV →</a>
-                <Link className="hero-cta secondary" to="/contact">Let&apos;s Talk →</Link>
+                <Link className="hero-cta" to="/work">View case studies</Link>
+                <Link className="hero-cta secondary" to="/about">About</Link>
+                <a className="hero-cta secondary" href="/Lucas_Daneluz-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
               </div>
             </div>
           </div>
@@ -194,7 +203,7 @@ const Index = () => {
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 };
 
