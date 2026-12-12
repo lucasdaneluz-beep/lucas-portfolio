@@ -73,11 +73,6 @@ const Index = () => {
             <div className="hero-status">
               <span className="hero-dot" />
               <span className="hero-status-label">Available — London / remote</span>
-              <div className="hero-links">
-                <a href="#work">Work</a>
-                <a href="#how">Approach</a>
-                <a href="#contact">Contact</a>
-              </div>
             </div>
             <h1 className="display">
               <span className="line">LUCAS</span>
