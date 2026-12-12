@@ -11,18 +11,35 @@ const Nav = () => {
   const isAbout = pathname === "/about";
   const isContact = pathname === "/contact";
 
+  // On the home page the top links are Work / Approach / About / Contact.
+  // Work, Approach and Contact jump to sections of the home page; About is its page.
+  const homeLinks = [
+    { label: "Work", href: "#work" },
+    { label: "Approach", href: "#how" },
+    { label: "About", to: "/about" },
+    { label: "Contact", href: "#contact" },
+  ];
+
   return (
-    <nav className="nav">
+    <nav className={isHome ? "nav nav-home" : "nav"}>
       <div className="nav-inner">
         <Link to="/" className="nav-mark">
           Lucas Daneluz — <b>Product Manager</b>
         </Link>
         <div className="nav-status" />
         <div className="nav-links">
-          <Link to="/" className={isHome ? "active" : ""}>Home</Link>
-          <Link to="/work" className={isWork ? "active" : ""}>Work</Link>
-          <Link to="/about" className={isAbout ? "active" : ""}>About</Link>
-          <Link to="/contact" className={isContact ? "active" : ""}>Contact</Link>
+          {isHome ? (
+            homeLinks.map((l) =>
+              l.to ? <Link key={l.label} to={l.to}>{l.label}</Link> : <a key={l.label} href={l.href}>{l.label}</a>
+            )
+          ) : (
+            <>
+              <Link to="/" className={isHome ? "active" : ""}>Home</Link>
+              <Link to="/work" className={isWork ? "active" : ""}>Work</Link>
+              <Link to="/about" className={isAbout ? "active" : ""}>About</Link>
+              <Link to="/contact" className={isContact ? "active" : ""}>Contact</Link>
+            </>
+          )}
           <button
             className="nav-hamburger"
             onClick={() => setOpen(v => !v)}
@@ -34,10 +51,22 @@ const Nav = () => {
       </div>
       {open && (
         <div className="nav-mobile">
-          <Link to="/" onClick={() => setOpen(false)} className={isHome ? "active" : ""}>Home</Link>
-          <Link to="/work" onClick={() => setOpen(false)} className={isWork ? "active" : ""}>Work</Link>
-          <Link to="/about" onClick={() => setOpen(false)} className={isAbout ? "active" : ""}>About</Link>
-          <Link to="/contact" onClick={() => setOpen(false)} className={isContact ? "active" : ""}>Contact</Link>
+          {isHome ? (
+            homeLinks.map((l) =>
+              l.to ? (
+                <Link key={l.label} to={l.to} onClick={() => setOpen(false)}>{l.label}</Link>
+              ) : (
+                <a key={l.label} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
+              )
+            )
+          ) : (
+            <>
+              <Link to="/" onClick={() => setOpen(false)} className={isHome ? "active" : ""}>Home</Link>
+              <Link to="/work" onClick={() => setOpen(false)} className={isWork ? "active" : ""}>Work</Link>
+              <Link to="/about" onClick={() => setOpen(false)} className={isAbout ? "active" : ""}>About</Link>
+              <Link to="/contact" onClick={() => setOpen(false)} className={isContact ? "active" : ""}>Contact</Link>
+            </>
+          )}
         </div>
       )}
     </nav>
