@@ -1489,3 +1489,18 @@ body { background: var(--bg); }
     box-shadow: none;
   }
 }
+
+/* --- PAGE CONTAINER (About, Contact, Work) ---
+   Same side margins as the home hero (see src/pages/home.css):
+   max-width 1140px, padding 0 clamp(20px, 5vw, 56px). Scoped to the
+   .page-wide wrapper those three pages add, so other pages are unaffected. */
+.page-wide .wrap,
+.page-wide .hero-main .wrap {
+  max-width: 1140px;
+  padding: 0 clamp(20px, 5vw, 56px);
+}
+/* About hero is a full-bleed two-column grid: align the text column's left edge
+   with the container (the photo stays full-bleed on the right). */
+.page-wide .about-hero .left {
+  padding-left: max(clamp(20px, 5vw, 56px), calc((100vw - 1140px) / 2 + clamp(20px, 5vw, 56px)));
+}
