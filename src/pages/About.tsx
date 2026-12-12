@@ -85,7 +85,7 @@ const About = () => {
   }, []);
 
   return (
-    <>
+    <div className="page-wide">
       {/* ABOUT HERO */}
       <section className="about-hero">
         <div className="left">
@@ -203,7 +203,7 @@ const About = () => {
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 };
 
