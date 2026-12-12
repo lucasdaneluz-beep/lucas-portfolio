@@ -186,10 +186,9 @@ const Index = () => {
       {/* CTA */}
       <section className="cta reveal" id="contact">
         <div className="wrap">
-          <h2>
-            If you&apos;re hiring a <em>Product Manager</em>, I&apos;d like to hear about the problem you&apos;re stuck on.{" "}
-            <Link to="/contact">GET IN TOUCH →</Link>
-          </h2>
+          <p className="cta-label">Hiring a Product Manager?</p>
+          <h2>I&apos;d like to hear about the problem you&apos;re stuck on.</h2>
+          <Link className="cta-link" to="/contact">Get in touch →</Link>
         </div>
       </section>
 
