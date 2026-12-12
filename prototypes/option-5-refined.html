@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option 5 — Refined (black + one accent)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ---------------------------------------------------------------
+     OPTION 5 — REFINE, DON'T REBRAND
+     Keeps: black ground, #ffcc00 accent, Inter Tight + JetBrains Mono.
+     Changes: accent becomes a single surface (one band, one button)
+              instead of 56 decorations; glows/gradients/pulse removed;
+              type cut to 3 sizes; sections stop rhyming (left label rail
+              instead of centred eyebrow + h2 + grid).
+     --------------------------------------------------------------- */
+
+  :root {
+    --bg: #000;
+    --bg-2: #0a0a0a;
+    --ink: #fff;
+    --dim: #9a9a9a;
+    --mute: #6b6b6b;
+    --rule: #1e1e1e;
+    --accent: #ffcc00;
+
+    --display: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --pad: clamp(20px, 5vw, 56px);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  /* ---- the only small type in the system: mono labels ---- */
+  .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin: 0;
+  }
+
+  /* ---------------- NAV ---------------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .mark {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-decoration: none;
+  }
+  .mark b { color: var(--ink); font-weight: 500; }
+  .nav-links { display: flex; gap: 26px; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ---------------- HERO ---------------- */
+  .hero { padding: clamp(40px, 6.5vw, 88px) 0 clamp(36px, 4.5vw, 64px); }
+
+  .hero-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: clamp(20px, 3vw, 36px);
+  }
+  .hero-status .label { color: var(--dim); }
+  /* accent used once as a status dot — its only job in the hero */
+  .dot {
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(44px, 10vw, 142px);
+    line-height: 0.84;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .role {
+    font-size: clamp(18px, 2vw, 26px);
+    font-weight: 500;
+    color: var(--dim);
+    margin: 14px 0 0;
+  }
+
+  .hero-body {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: clamp(24px, 5vw, 72px);
+    align-items: start;
+    margin-top: clamp(32px, 5vw, 56px);
+    padding-top: clamp(24px, 3vw, 36px);
+    border-top: 1px solid var(--rule);
+  }
+
+  .hero-statement {
+    font-size: clamp(20px, 2.3vw, 30px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+    max-width: 28ch;
+  }
+  /* emphasis is weight/colour temperature, not the accent */
+  .hero-statement em {
+    font-style: normal;
+    color: var(--dim);
+  }
+
+  .hero-intro {
+    color: var(--dim);
+    margin: 0 0 14px;
+    max-width: 52ch;
+  }
+
+  .hero-facts {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .hero-facts div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-facts dt {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .hero-facts dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  /* ---------------- ACTIONS ---------------- */
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(28px, 4vw, 44px); }
+
+  .btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 15px 20px;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    transition: border-color .18s, transform .18s, background .18s, color .18s;
+  }
+  .btn:hover { border-color: var(--mute); transform: translateY(-1px); }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: #fff; border-color: #fff; transform: translateY(-1px); }
+
+  /* ---------------- SECTION RAIL ----------------
+     Asymmetry: a fixed narrow label column, content to the right.
+     Replaces the repeating "eyebrow / centred h2 / 3-col grid" recipe. */
+  .band {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: clamp(24px, 5vw, 64px);
+    padding: clamp(48px, 7vw, 88px) 0;
+    border-top: 1px solid var(--rule);
+  }
+  .band-rail h2 {
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    margin: 10px 0 0;
+  }
+
+  /* rows instead of cards */
+  .rows { display: grid; }
+  .row {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .row:first-child { border-top: 1px solid var(--rule); }
+  .row-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--mute);
+    padding-top: 6px;
+  }
+  .row h3 {
+    font-size: clamp(18px, 1.9vw, 24px);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    margin: 0 0 8px;
+    max-width: 30ch;
+  }
+  .row p {
+    color: var(--dim);
+    margin: 0;
+    max-width: 60ch;
+    font-size: 16px;
+  }
+
+  /* ---------------- METRICS (rows, in the rail system) ---------------- */
+  .m-list { display: grid; }
+  .m-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) 1fr;
+    gap: 24px;
+    align-items: baseline;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+    text-decoration: none;
+    color: inherit;
+  }
+  .m-row:last-child { border-bottom: 1px solid var(--rule); }
+  .m-num {
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+    transition: color .2s;
+  }
+  .m-row:hover .m-num { color: var(--accent); }
+  .m-what { margin: 0 0 8px; color: var(--ink); font-size: 16px; }
+  .m-src {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  /* ---------------- WORK LIST ---------------- */
+  .work-row {
+    display: grid;
+    grid-template-columns: 46px 1fr auto;
+    align-items: baseline;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    color: inherit;
+  }
+  .work-row:first-child { border-top: 1px solid var(--rule); }
+  .work-index { font-family: var(--mono); font-size: 11px; color: var(--mute); }
+  .work-title {
+    font-size: clamp(22px, 2.6vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    transition: color .2s;
+  }
+  .work-row:hover .work-title { color: var(--accent); }
+  .work-arrow { font-family: var(--mono); color: var(--mute); transition: transform .2s; }
+  .work-row:hover .work-arrow { transform: translateX(4px); color: var(--accent); }
+
+  /* ---------------- CLOSING BAND ----------------
+     The accent's one big moment: a full surface, once. */
+  .closing {
+    background: var(--accent);
+    color: #000;
+    margin-top: clamp(48px, 7vw, 88px);
+  }
+  .closing .wrap { padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(56px, 8vw, 104px); }
+  .closing h2 {
+    font-size: clamp(28px, 4.6vw, 62px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    text-transform: uppercase;
+    margin: 0 0 32px;
+    max-width: 22ch;
+  }
+  .closing .label { color: rgba(0,0,0,0.55); margin-bottom: 16px; }
+  .closing a {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 2px solid #000;
+    padding-bottom: 4px;
+  }
+
+  /* ---------------- FOOTER ---------------- */
+  footer
+  {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 28px 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  footer nav { border: 0; background: none; position: static; }
+  footer .links { display: flex; gap: 22px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  /* prototype marker */
+  .prototype-tag {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 99;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9a9a9a;
+    background: rgba(0,0,0,0.85);
+    border: 1px solid #1e1e1e;
+    padding: 6px 10px;
+    pointer-events: none;
+  }
+
+  @media (max-width: 900px) {
+    .hero-body { grid-template-columns: 1fr; }
+    .band { grid-template-columns: 1fr; gap: 28px; }
+    .metrics { grid-template-columns: 1fr; margin: 0; border-left: 0; border-right: 0; }
+    .metric { border-right: none; border-bottom: 1px solid var(--rule); padding-left: 0; padding-right: 0; }
+    .metric:last-child { border-bottom: none; }
+    .hero-facts div { grid-template-columns: 1fr; gap: 4px; }
+    .hero-facts dd { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="mark" href="#">Lucas <b>Daneluz</b></a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#how">Approach</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-status">
+      <span class="dot"></span>
+      <span class="label">Available — London / remote</span>
+    </div>
+
+    <h1>Lucas<br>Daneluz</h1>
+    <p class="role">Product Manager</p>
+
+    <div class="hero-body">
+      <div>
+        <p class="hero-statement">
+          Most of my work starts before anyone agrees <em>what the problem is.</em>
+          I try to get a team to one clear version of it, then keep the roadmap
+          small enough to actually ship.
+        </p>
+        <p class="hero-intro">
+          I was the Founding PM at Platter, a B2B SaaS platform for food
+          manufacturers and wholesalers, until a restructure closed the role
+          in November.
+        </p>
+        <p class="hero-intro">
+          Before Product I spent ten years in Procurement and supply chain, so I
+          still read a product problem commercially — where the revenue is, where
+          it can be created, what it saves, and how we measure the result.
+        </p>
+      </div>
+
+      <dl class="hero-facts">
+        <div><dt>Last role</dt><dd>Founding PM, Platter</dd></div>
+        <div><dt>Before Product</dt><dd>10 yrs Procurement</dd></div>
+        <div><dt>Focus</dt><dd>B2B SaaS, ops-heavy</dd></div>
+        <div><dt>Looking for</dt><dd>PM, Seed–Series A</dd></div>
+      </dl>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="#work">View case studies</a>
+      <a class="btn" href="#">About</a>
+      <a class="btn" href="#">Download CV</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="how">
+    <div class="band">
+      <div class="band-rail">
+        <p class="label">01 — Approach</p>
+        <h2>How I work</h2>
+      </div>
+      <div class="rows">
+        <article class="row">
+          <span class="row-num">01</span>
+          <div>
+            <h3>Process mapping and workflow design</h3>
+            <p>Map the current process, find the friction and design a clearer path.</p>
+          </div>
+        </article>
+        <article class="row">
+          <span class="row-num">02</span>
+          <div>
+            <h3>Discovery and prioritisation</h3>
+            <p>Use research, evidence and constraints to decide what to solve first.</p>
+          </div>
+        </article>
+        <article class="row">
+          <span class="row-num">03</span>
+          <div>
+            <h3>Commercial judgement and measurable outcomes</h3>
+            <p>Connect product decisions to revenue, savings and the measures that show progress.</p>
+          </div>
+        </article>
+        <article class="row">
+          <span class="row-num">04</span>
+          <div>
+            <h3>Cross functional delivery</h3>
+            <p>Work with Product, engineering, Finance and Operations to get decisions shipped.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="impact">
+    <div class="band">
+      <div class="band-rail">
+        <p class="label">02 — Impact</p>
+        <h2>Selected<br>impact</h2>
+      </div>
+      <div class="m-list">
+        <a class="m-row" href="#">
+          <span class="m-num">Weeks →<br>minutes</span>
+          <span>
+            <p class="m-what">Supplier data mapping</p>
+            <span class="m-src">Platter</span>
+          </span>
+        </a>
+        <a class="m-row" href="#">
+          <span class="m-num">3×</span>
+          <span>
+            <p class="m-what">Loyalty engagement uplift</p>
+            <span class="m-src">WalkUp</span>
+          </span>
+        </a>
+        <a class="m-row" href="#">
+          <span class="m-num">40%</span>
+          <span>
+            <p class="m-what">Faster onboarding completion</p>
+            <span class="m-src">Hipen Media</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="work">
+    <div class="band">
+      <div class="band-rail">
+        <p class="label">03 — Work</p>
+        <h2>Featured<br>work</h2>
+      </div>
+      <div>
+        <a class="work-row" href="#">
+          <span class="work-index">01</span>
+          <span class="work-title">Platter Onboarding</span>
+          <span class="work-arrow">→</span>
+        </a>
+        <a class="work-row" href="#">
+          <span class="work-index">02</span>
+          <span class="work-title">Hipen Media</span>
+          <span class="work-arrow">→</span>
+        </a>
+        <a class="work-row" href="#">
+          <span class="work-index">03</span>
+          <span class="work-title">Westpak</span>
+          <span class="work-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="closing" id="contact">
+  <div class="wrap">
+    <p class="label">Hiring a Product Manager?</p>
+    <h2>I'd like to hear about the problem you're stuck on.</h2>
+    <a href="mailto:lucas.daneluz@gmail.com">Get in touch →</a>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>© 2026 Lucas Daneluz</span>
+    <div class="links">
+      <a href="#">CV</a>
+      <a href="#">Email</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </footer>
+</div>
+
+<div class="prototype-tag">Option 5 · Refined</div>
+
+</body>
+</html>
