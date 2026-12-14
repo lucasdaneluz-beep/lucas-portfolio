@@ -181,38 +181,70 @@
   grid-template-columns: 46px minmax(0, 1fr);
   column-gap: 20px;
   min-height: 0;
-  padding: 22px 0;
+  padding: 22px 0 26px;
   background: none;
   border: 0;
-  border-bottom: 1px solid var(--rule);
+  list-style: none;
 }
-.home .strength-card:first-child { border-top: 1px solid var(--rule); }
 .home .strength-card::before { content: none; }
 .home .strength-card:hover { background: none; border-color: var(--rule); }
-.home .strength-number {
-  grid-row: 1 / span 2;
-  margin: 0;
+
+/* The step marker column: number, then a hairline that runs down to the next
+   step. This is the "sequence" — the line is the only thing carrying it, so
+   nothing has to animate to make the order readable. */
+.home .strength-step {
+  position: relative;
+  grid-row: 1 / span 4;
   padding-top: 6px;
+}
+.home .strength-number {
+  display: block;
+  margin: 0;
   font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--ink-mute);
+  transition: color .2s ease;
 }
-.home .strength-card:hover .strength-number { color: var(--ink); transform: none; }
+.home .strength-card:hover .strength-number { color: var(--accent); transform: none; }
+.home .strength-connector {
+  position: absolute;
+  top: 28px;
+  bottom: -6px;
+  left: 5px;
+  width: 1px;
+  background: var(--rule-2);
+}
+.home .strength-card:hover .strength-connector { background: var(--accent); opacity: .45; }
+
+/* Phase label: the generic verb ("Find the friction") above the specific
+   situation ("Supplier onboarding took 1–2 weeks…"). The label is what a
+   skimmer reads; the sentence is what convinces them. */
+.home .strength-phase {
+  grid-column: 2;
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
 .home .strength-card h3 {
   grid-column: 2;
-  max-width: 30ch;
+  max-width: 34ch;
   margin-bottom: 8px;
-  font-size: clamp(18px, 1.9vw, 24px);
+  font-size: clamp(17px, 1.7vw, 21px);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   text-transform: none;
+  color: var(--ink);
 }
-.home .strength-card p {
+.home .strength-card p:not(.strength-phase) {
   grid-column: 2;
-  max-width: 60ch;
-  font-size: 16px;
+  max-width: 62ch;
+  font-size: 15px;
   line-height: 1.55;
+  color: var(--ink-dim);
 }
 
 /* ---------------- IMPACT: metric rows ---------------- */
@@ -363,6 +395,14 @@
   .home .impact-metric,
   .home .impact-card h3,
   .home .impact-card p { grid-column: 1; grid-row: auto; }
+
+  /* How I work: tighten the step column so the situation sentence keeps
+     its line length on a phone. */
+  .home .strength-card { grid-template-columns: 30px minmax(0, 1fr); column-gap: 14px; }
+  .home .strength-connector { left: 4px; }
+  .home .strength-phase { letter-spacing: 0.1em; }
+  .home .strength-card h3 { font-size: 17px; }
+  .home .strength-card p:not(.strength-phase) { font-size: 15px; }
 }
 
 /* ---------------- TOP NAV (home only; Nav.tsx adds .nav-home on "/") ----------------
