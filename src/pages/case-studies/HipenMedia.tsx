@@ -21,7 +21,7 @@ const CaseStudyHipenMedia = () => {
       <h3>Approach</h3>
       <p>I started with research across the segments and mapped the end to end workflow, which showed where the dataset was actually blocking people. Then I worked with engineering to filter it down, which removed the main blocker without rebuilding the data architecture. I set the MVP scope before anything was built: a form that only asked each segment what applied to them, plus a dashboard that showed them what to do next.</p>
 
-      <div className="cs-cards three">
+      <div className="cs-cards three" style={{margin:"40px 0"}}>
 
         {/* PROCESS DIAGRAM — Segmentation flow */}
         <div className="cs-card">
