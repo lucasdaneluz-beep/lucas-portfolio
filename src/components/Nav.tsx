@@ -12,12 +12,12 @@ const Nav = () => {
   const isContact = pathname === "/contact";
 
   // On the home page the top links are Work / Approach / About / Contact.
-  // Work and About open their pages; Approach and Contact jump to sections of the home page.
+  // Work, About and Contact open their pages; Approach jumps to a section of the home page.
   const homeLinks = [
     { label: "Work", to: "/work" },
     { label: "Approach", href: "#how" },
     { label: "About", to: "/about" },
-    { label: "Contact", href: "#contact" },
+    { label: "Contact", to: "/contact" },
   ];
 
   return (
