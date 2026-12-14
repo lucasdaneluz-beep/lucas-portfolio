@@ -13,7 +13,7 @@ interface Props {
 const MonolithCaseLayout = ({
   title, lede, focus, metric, tags, disclaimer, children,
 }: Props) => (
-  <>
+  <div className="page-wide">
     <section className="case-hero-b">
       <div className="wrap">
         <h1>{title}</h1>
@@ -64,7 +64,7 @@ const MonolithCaseLayout = ({
         </div>
       </div>
     </footer>
-  </>
+  </div>
 );
 
 export default MonolithCaseLayout;
