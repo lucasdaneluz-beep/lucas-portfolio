@@ -206,15 +206,6 @@
   transition: color .2s ease;
 }
 .home .strength-card:hover .strength-number { color: var(--accent); transform: none; }
-.home .strength-connector {
-  position: absolute;
-  top: 28px;
-  bottom: -6px;
-  left: 5px;
-  width: 1px;
-  background: var(--rule-2);
-}
-.home .strength-card:hover .strength-connector { background: var(--accent); opacity: .45; }
 
 /* Phase label: the generic verb ("Find the friction") above the specific
    situation ("Supplier onboarding took 1–2 weeks…"). The label is what a
@@ -245,6 +236,53 @@
   font-size: 15px;
   line-height: 1.55;
   color: var(--ink-dim);
+}
+
+/* ---------------- HOW I WORK: the loop ----------------
+   One diagram for the framework, with the four capabilities as a numbered
+   list beside it. The diagram is schematic on purpose: it is Lucas's own
+   thinking, not a client artefact, so there is nothing to publish or redact. */
+.home .how-body {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  column-gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+.home .how-loop { margin: 0; position: sticky; top: 96px; }
+.home .how-loop svg { display: block; width: 100%; height: auto; overflow: visible; }
+.home .how-loop-track {
+  fill: none;
+  stroke: var(--rule-2);
+  stroke-width: 1;
+}
+.home .how-loop-arrow {
+  fill: none;
+  stroke: var(--ink-mute);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.home .how-loop-node circle { fill: var(--accent); }
+.home .how-loop-node text {
+  fill: var(--ink-mute);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+.home .how-loop-label {
+  fill: var(--ink-mute);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+.home .how-loop figcaption {
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--ink-mute);
+  max-width: 30ch;
 }
 
 /* ---------------- IMPACT: metric rows ---------------- */
@@ -398,6 +436,8 @@
 
   /* How I work: tighten the step column so the situation sentence keeps
      its line length on a phone. */
+  .home .how-body { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .home .how-loop { position: static; max-width: 220px; }
   .home .strength-card { grid-template-columns: 30px minmax(0, 1fr); column-gap: 14px; }
   .home .strength-connector { left: 4px; }
   .home .strength-phase { letter-spacing: 0.1em; }
