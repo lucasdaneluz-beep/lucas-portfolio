@@ -22,7 +22,7 @@ const CaseStudyWalkup = () => {
       <h3>Approach</h3>
       <p>I started with research on both sides of the marketplace, looked at what competitors did, and read through 60 app store reviews. That gave me a list of complaints I could score on impact against effort, which became a six sprint roadmap across Product, design, engineering, ops and marketing. I set the success metrics before anyone built anything, so we'd have a baseline to compare against rather than one we invented afterwards.</p>
 
-      <div className="cs-cards three" style={{margin:"40px 0"}}>
+      <div className="cs-cards three">
 
         {/* PROCESS DIAGRAM — Priority matrix */}
         <div className="cs-card">
