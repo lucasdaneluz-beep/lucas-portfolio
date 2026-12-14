@@ -28,7 +28,7 @@ const CaseStudyRunYourPace = () => {
       <p>No app had it. So I built one that did.</p>
 
       {/* Screenshot showcase */}
-      <div className="cs-cards three" style={{ margin: "40px 0" }}>
+      <div className="cs-cards three">
         <div className="cs-card">
           <div className="cs-card-title">Home · Today</div>
           <img src="/run-your-pace/home.png" alt="Run5K home screen with today's workout card and plan progress" loading="lazy" decoding="async" style={shotStyle} />
@@ -55,7 +55,7 @@ const CaseStudyRunYourPace = () => {
       <h3>The 8-week plan</h3>
       <p>The Couch-to-5K program is what makes the app worth opening twice a week: three runs a week, eight weeks, twenty-four sessions. The plan view is a vertical timeline showing where you are and what's next, with each week expandable to show the day-by-day workouts.</p>
 
-      <div style={{ margin: "32px 0", maxWidth: 360 }}>
+      <div className="cs-device" style={{ maxWidth: 360 }}>
         <img src="/run-your-pace/plan.png" alt="8-week C25K plan view as a vertical timeline with the current week highlighted" loading="lazy" decoding="async" style={shotStyle} />
       </div>
 
