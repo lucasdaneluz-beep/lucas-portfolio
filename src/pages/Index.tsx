@@ -11,10 +11,10 @@ const impactItems = [
 ];
 
 const strengths = [
-  { number: "01", title: "Workflow and process design", detail: "Map the process as it actually runs, find the friction, and design the version that should exist instead." },
-  { number: "02", title: "Automation and tooling", detail: "Turn the manual steps — mapping, validation, review, handoff — into one guided flow people can follow." },
-  { number: "03", title: "AI-assisted build", detail: "Prototype a working version with Claude Code and Codex, then take it through engineering, QA and release." },
-  { number: "04", title: "Commercial judgement", detail: "Connect each decision to revenue, cost or time saved, and to the measure that proves it worked." },
+  { number: "01", title: "Process mapping and workflow design", detail: "Map the current process, find the friction and design a clearer path." },
+  { number: "02", title: "Discovery and prioritisation", detail: "Use research, evidence and constraints to decide what to solve first." },
+  { number: "03", title: "Commercial judgement and measurable outcomes", detail: "Connect product decisions to revenue, savings and the measures that show progress." },
+  { number: "04", title: "Cross functional delivery", detail: "Work with Product, engineering, Finance and Operations to get decisions shipped." },
 ];
 
 const featuredWorkIds = ["platter-onboarding", "hipen-media", "westpak"];
@@ -133,7 +133,7 @@ const Index = () => {
         <div className="wrap">
           <div className="impact-head">
             <h2>HOW I WORK</h2>
-            <p>From a messy process to something that ships.</p>
+            <p>Four ways I approach Product work.</p>
           </div>
           <div className="strengths-grid">
             {strengths.map((strength) => (
