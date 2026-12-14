@@ -8,6 +8,7 @@ const Nav = () => {
 
   const isHome = pathname === "/";
   const isWork = pathname === "/work" || pathname.startsWith("/case-studies");
+  const isCaseStudy = pathname.startsWith("/case-studies");
   const isAbout = pathname === "/about";
   const isContact = pathname === "/contact";
 
@@ -21,7 +22,7 @@ const Nav = () => {
   ];
 
   return (
-    <nav className={["nav", isHome && "nav-home", (isHome || pathname === "/work" || isAbout || isContact) && "nav-wide"].filter(Boolean).join(" ")}>
+    <nav className={["nav", isHome && "nav-home", isCaseStudy ? "nav-case" : (isHome || isWork || isAbout || isContact) && "nav-wide"].filter(Boolean).join(" ")}>
       <div className="nav-inner">
         <Link to="/" className="nav-mark">
           Lucas Daneluz — <b>Product Manager</b>
