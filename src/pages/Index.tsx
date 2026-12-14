@@ -11,10 +11,10 @@ const impactItems = [
 ];
 
 const strengths = [
-  { number: "01", title: "Process mapping and workflow design", detail: "Map the current process, find the friction and design a clearer path." },
-  { number: "02", title: "Discovery and prioritisation", detail: "Use research, evidence and constraints to decide what to solve first." },
-  { number: "03", title: "Commercial judgement and measurable outcomes", detail: "Connect product decisions to revenue, savings and the measures that show progress." },
-  { number: "04", title: "Cross functional delivery", detail: "Work with Product, engineering, Finance and Operations to get decisions shipped." },
+  { number: "01", title: "Workflow and process design", detail: "Map the process as it actually runs, find the friction, and design the version that should exist instead." },
+  { number: "02", title: "Automation and tooling", detail: "Turn the manual steps — mapping, validation, review, handoff — into one guided flow people can follow." },
+  { number: "03", title: "AI-assisted build", detail: "Prototype a working version with Claude Code and Codex, then take it through engineering, QA and release." },
+  { number: "04", title: "Commercial judgement", detail: "Connect each decision to revenue, cost or time saved, and to the measure that proves it worked." },
 ];
 
 const featuredWorkIds = ["platter-onboarding", "hipen-media", "westpak"];
@@ -82,20 +82,21 @@ const Index = () => {
             <div className="hero-copy">
               <div>
                 <p className="hero-statement">
-                  Most of my work starts before anyone agrees <span className="hero-statement-accent">what the problem is.</span> I try to get a team to one clear version of it, then keep the roadmap small enough to actually ship.
+                  I turn manual, spreadsheet-shaped processes into working software. I map the process, scope the smallest version that removes the friction, then build it myself with Claude Code and Codex.
                 </p>
                 <p className="hero-intro">
-                  I was the Founding PM at Platter, a B2B SaaS platform for food manufacturers and wholesalers, until a restructure closed the role in November.
+                  Founding PM at Platter, a B2B SaaS platform for food manufacturers and wholesalers, where I shipped an onboarding automation tool that took supplier data mapping from 1–2 weeks to minutes.
                 </p>
                 <p className="hero-intro">
-                  Before Product I spent ten years in Procurement and supply chain, so I still read a product problem commercially — where the revenue is, where it can be created, what it saves, and how we measure the result.
+                  Before Product I spent ten years in Procurement and supply chain, so I still read a product problem commercially — where the revenue is, what it saves, and how we measure the result.
                 </p>
               </div>
               <dl className="hero-facts">
                 <div><dt>Last role</dt><dd>Founding PM, Platter</dd></div>
+                <div><dt>Shipped</dt><dd>Onboarding automation</dd></div>
+                <div><dt>Focus</dt><dd>B2B SaaS, AI workflow</dd></div>
+                <div><dt>Builds with</dt><dd>Claude Code, Codex</dd></div>
                 <div><dt>Before Product</dt><dd>10 yrs Procurement</dd></div>
-                <div><dt>Focus</dt><dd>B2B SaaS, ops-heavy</dd></div>
-                <div><dt>Looking for</dt><dd>PM, Seed–Series A</dd></div>
               </dl>
             </div>
             <div className="hero-foot">
@@ -114,7 +115,7 @@ const Index = () => {
         <div className="wrap">
           <div className="impact-head">
             <h2>SELECTED IMPACT</h2>
-            <p>Numbers from product, onboarding, and operations.</p>
+            <p>Numbers from automation, onboarding and operations.</p>
           </div>
           <div className="impact-grid">
             {impactItems.map((item) => (
@@ -133,7 +134,7 @@ const Index = () => {
         <div className="wrap">
           <div className="impact-head">
             <h2>HOW I WORK</h2>
-            <p>Four ways I approach Product work.</p>
+            <p>From a messy process to something that ships.</p>
           </div>
           <div className="strengths-grid">
             {strengths.map((strength) => (
@@ -171,9 +172,9 @@ const Index = () => {
         <div className="wrap">
           <div className="personal-build-inner">
             <div>
-              <p className="personal-build-label">PERSONAL BUILD</p>
+              <p className="personal-build-label">AI-ASSISTED BUILD</p>
               <h2>Run Your Pace</h2>
-              <p>I built a Couch-to-5K app around a scroll interaction for setting running intervals. It is live and I use it as part of my own running routine.</p>
+              <p>I build rather than only specify. Run Your Pace is a Couch-to-5K app I built with Claude Code around a scroll interaction for setting intervals — live, and part of my own training. This site is built the same way.</p>
             </div>
             <div className="personal-build-visual">
               <img src="/run-your-pace/home.png" alt="Run Your Pace app home screen" loading="lazy" decoding="async" />
