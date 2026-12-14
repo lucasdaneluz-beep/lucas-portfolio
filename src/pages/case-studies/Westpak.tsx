@@ -21,7 +21,7 @@ const CaseStudyWestpak = () => {
       <h3>Approach</h3>
       <p>I reframed the Finance conversation around long term margin rather than a data request, which got me access. Then I ran a six vendor tender across all three categories, scored on price, reliability and lead times. The parallel trial came last: new and existing vendors running side by side, with tracking updated to support both, so Operations had something to fall back on before any full switch.</p>
 
-      <div className="cs-cards three" style={{margin:"40px 0"}}>
+      <div className="cs-cards three">
 
         {/* PROCESS DIAGRAM — Parallel trial framework */}
         <div className="cs-card">
