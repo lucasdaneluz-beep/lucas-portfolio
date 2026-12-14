@@ -1505,7 +1505,14 @@ body { background: var(--bg); }
   padding-left: max(clamp(20px, 5vw, 56px), calc((100vw - 1140px) / 2 + clamp(20px, 5vw, 56px)));
 }
 
-/* --- NAV CONTAINER (home, About, Contact, Work) ---
+/* The case study disclaimer sits outside .wrap (it is a bare <p>), so it keeps
+   the old --pad gutter and would drift off the 1140px container. */
+.page-wide .case-disclaimer {
+  padding-left: clamp(20px, 5vw, 56px);
+  padding-right: clamp(20px, 5vw, 56px);
+}
+
+/* --- NAV CONTAINER (home, About, Contact, Work, case studies) ---
    Same container as the hero: max-width 1140px, padding 0 clamp(20px, 5vw, 56px),
    so the nav's left mark and right links line up with the page content. */
 .nav-wide .nav-inner {
@@ -1518,21 +1525,5 @@ body { background: var(--bg); }
   margin: 0 auto;
   padding-left: clamp(20px, 5vw, 56px);
   padding-right: clamp(20px, 5vw, 56px);
-}
-
-/* --- NAV CONTAINER (case studies) ---
-   The case study pages keep their original 960px content column, so the nav
-   has to use the same one instead of the 1140px container. Without this the
-   nav mark sat against the viewport edge while the content started at 288px. */
-.nav-case .nav-inner {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 var(--pad);
-}
-.nav-case .nav-mobile {
-  max-width: 960px;
-  margin: 0 auto;
-  padding-left: var(--pad);
-  padding-right: var(--pad);
 }
 
