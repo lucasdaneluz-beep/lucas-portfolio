@@ -5,16 +5,38 @@ import HoverLiftLink from "@/components/HoverLiftLink";
 import "./home.css";
 
 const impactItems = [
-  { metric: "Weeks → minutes", label: "Supplier data mapping", detail: "Platter", id: "platter-onboarding" },
+  { metric: "Weeks → minutes", label: "Data mapping", detail: "Platter", id: "platter-onboarding" },
   { metric: "3×", label: "Loyalty engagement uplift", detail: "WalkUp", id: "walkup" },
   { metric: "40%", label: "Faster onboarding completion", detail: "Hipen Media", id: "hipen-media" },
 ];
 
+// "How I work" — one real situation per step, not a claim.
+// PHASE marks the step's position in the loop; SCENE is the evidence.
 const strengths = [
-  { number: "01", title: "Process mapping and workflow design", detail: "Map the current process, find the friction and design a clearer path." },
-  { number: "02", title: "Discovery and prioritisation", detail: "Use research, evidence and constraints to decide what to solve first." },
-  { number: "03", title: "Commercial judgement and measurable outcomes", detail: "Connect product decisions to revenue, savings and the measures that show progress." },
-  { number: "04", title: "Cross functional delivery", detail: "Work with Product, engineering, Finance and Operations to get decisions shipped." },
+  {
+    number: "01",
+    phase: "Find the friction",
+    title: "Supplier onboarding took 1–2 weeks of manual data mapping",
+    detail: "Teams reconciled field names across spreadsheets by hand. I sat with them, mapped where the time actually went, and found that most of it was repeatable — not judgement.",
+  },
+  {
+    number: "02",
+    phase: "Decide what first",
+    title: "A loyalty programme had more ideas than capacity",
+    detail: "WalkUp could not do everything. I ranked the work by what the data showed members actually responded to, and cut the rest — including things I wanted to build.",
+  },
+  {
+    number: "03",
+    phase: "Make the case in money",
+    title: "The onboarding fix had to survive a Finance conversation",
+    detail: "Faster onboarding is not a business case on its own. I tied it to the cost of the manual hours and the supplier relationships it was delaying, so the decision could be made commercially.",
+  },
+  {
+    number: "04",
+    phase: "Ship it",
+    title: "The tool only worked if Operations changed its habits",
+    detail: "Engineering could build it; only Operations could use it. I ran the rollout with them, kept the old path alive until the new one was trusted, and killed the old path once it was.",
+  },
 ];
 
 const featuredWorkIds = ["platter-onboarding", "hipen-media", "westpak"];
@@ -85,7 +107,7 @@ const Index = () => {
                   Most of my work starts before anyone agrees <span className="hero-statement-accent">what the problem is.</span> I try to get a team to one clear version of it, then keep the roadmap small enough to actually ship.
                 </p>
                 <p className="hero-intro">
-                  Founding PM at Platter, a B2B SaaS platform for food manufacturers and wholesalers, where I shipped an onboarding automation tool that took supplier data mapping from 1–2 weeks to minutes.
+                  Founding PM at Platter, a B2B SaaS platform for food manufacturers and wholesalers, where I shipped an onboarding automation tool that took data mapping from 1–2 weeks to minutes.
                 </p>
                 <p className="hero-intro">
                   Before Product I spent ten years in Procurement and supply chain, so I still read a product problem commercially — where the revenue is, what it saves, and how we measure the result.
@@ -132,17 +154,21 @@ const Index = () => {
         <div className="wrap">
           <div className="impact-head">
             <h2>HOW I WORK</h2>
-            <p>Four ways I approach Product work.</p>
+            <p>A loop I run, not a list of strengths. Each step is a real problem I hit.</p>
           </div>
-          <div className="strengths-grid">
-            {strengths.map((strength) => (
-              <article key={strength.number} className="strength-card hover-lift">
-                <span className="strength-number">{strength.number}</span>
+          <ol className="strengths-grid">
+            {strengths.map((strength, i) => (
+              <li key={strength.number} className="strength-card hover-lift">
+                <div className="strength-step">
+                  <span className="strength-number">{strength.number}</span>
+                  {i < strengths.length - 1 && <span className="strength-connector" aria-hidden="true" />}
+                </div>
+                <p className="strength-phase">{strength.phase}</p>
                 <h3>{strength.title}</h3>
                 <p>{strength.detail}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
