@@ -1,0 +1,45 @@
+/* ==========================================================================
+   CASE STUDIES — margins aligned with the refreshed home page
+
+   home.css narrows its scope to .home, so the case studies were still using
+   the old Monolith metrics: a 960px container and clamp(20px, 4vw, 48px) side
+   padding. This file brings them onto the same grid as the home page:
+   1140px container, clamp(20px, 5vw, 56px) side padding, same vertical rhythm.
+
+   Spacing only — typography, colour and structure are unchanged.
+   ========================================================================== */
+
+.case .wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 56px);
+}
+
+/* Vertical rhythm: the old hero→meta→body stack double-padded, giving ~150px
+   of dead space between the title and the meta row. */
+.case .case-hero-b { padding: clamp(40px, 6.5vw, 88px) 0 clamp(28px, 3.5vw, 44px); }
+.case .case-grid-b { padding: 0 0 clamp(28px, 3.5vw, 44px); }
+.case .case-body-b { padding: clamp(48px, 7vw, 88px) 0 clamp(40px, 5vw, 64px); }
+
+/* One block rhythm for anything placed between paragraphs, so the spacing no
+   longer depends on which page you are on. */
+.case .cs-cards { margin: 40px 0; }
+.case .cs-device { margin: 40px 0; }
+.case .case-body-b figure { margin: 40px 0; }
+.case .case-body-b figure:last-child,
+.case .cs-cards:last-child,
+.case .cs-device:last-child { margin-bottom: 0; }
+
+/* The shared .cta is a 180px full-bleed band; here it only holds a back link. */
+.case .cta { padding: clamp(40px, 5vw, 64px) 0; }
+
+.case .case-disclaimer {
+  padding-left: clamp(20px, 5vw, 56px);
+  padding-right: clamp(20px, 5vw, 56px);
+}
+
+@media (max-width: 900px) {
+  .case .case-hero-b { padding-top: clamp(32px, 6vw, 48px); }
+  .case .cs-cards.three,
+  .case .cs-cards.four { grid-template-columns: 1fr; }
+}
