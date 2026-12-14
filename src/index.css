@@ -1520,3 +1520,19 @@ body { background: var(--bg); }
   padding-right: clamp(20px, 5vw, 56px);
 }
 
+/* --- NAV CONTAINER (case studies) ---
+   The case study pages keep their original 960px content column, so the nav
+   has to use the same one instead of the 1140px container. Without this the
+   nav mark sat against the viewport edge while the content started at 288px. */
+.nav-case .nav-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+.nav-case .nav-mobile {
+  max-width: 960px;
+  margin: 0 auto;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
