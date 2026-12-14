@@ -10,33 +10,13 @@ const impactItems = [
   { metric: "40%", label: "Faster onboarding completion", detail: "Hipen Media", id: "hipen-media" },
 ];
 
-// "How I work" — one real situation per step, not a claim.
-// PHASE marks the step's position in the loop; SCENE is the evidence.
+// "How I work" — the four capabilities, as written. The diagram shows how
+// they connect; the words are the framework, not project stories.
 const strengths = [
-  {
-    number: "01",
-    phase: "Find the friction",
-    title: "Supplier onboarding took 1–2 weeks of manual data mapping",
-    detail: "Teams reconciled field names across spreadsheets by hand. I sat with them, mapped where the time actually went, and found that most of it was repeatable — not judgement.",
-  },
-  {
-    number: "02",
-    phase: "Decide what first",
-    title: "A loyalty programme had more ideas than capacity",
-    detail: "WalkUp could not do everything. I ranked the work by what the data showed members actually responded to, and cut the rest — including things I wanted to build.",
-  },
-  {
-    number: "03",
-    phase: "Make the case in money",
-    title: "The onboarding fix had to survive a Finance conversation",
-    detail: "Faster onboarding is not a business case on its own. I tied it to the cost of the manual hours and the supplier relationships it was delaying, so the decision could be made commercially.",
-  },
-  {
-    number: "04",
-    phase: "Ship it",
-    title: "The tool only worked if Operations changed its habits",
-    detail: "Engineering could build it; only Operations could use it. I ran the rollout with them, kept the old path alive until the new one was trusted, and killed the old path once it was.",
-  },
+  { number: "01", phase: "Map", title: "Process mapping and workflow design", detail: "Map the current process, find the friction and design a clearer path." },
+  { number: "02", phase: "Decide", title: "Discovery and prioritisation", detail: "Use research, evidence and constraints to decide what to solve first." },
+  { number: "03", phase: "Make the case", title: "Commercial judgement and measurable outcomes", detail: "Connect product decisions to revenue, savings and the measures that show progress." },
+  { number: "04", phase: "Ship", title: "Cross functional delivery", detail: "Work with Product, engineering, Finance and Operations to get decisions shipped." },
 ];
 
 const featuredWorkIds = ["platter-onboarding", "hipen-media", "westpak"];
@@ -154,21 +134,53 @@ const Index = () => {
         <div className="wrap">
           <div className="impact-head">
             <h2>HOW I WORK</h2>
-            <p>A loop I run, not a list of strengths. Each step is a real problem I hit.</p>
+            <p>Four capabilities that run as a loop, not a checklist.</p>
           </div>
-          <ol className="strengths-grid">
-            {strengths.map((strength, i) => (
-              <li key={strength.number} className="strength-card hover-lift">
-                <div className="strength-step">
-                  <span className="strength-number">{strength.number}</span>
-                  {i < strengths.length - 1 && <span className="strength-connector" aria-hidden="true" />}
-                </div>
-                <p className="strength-phase">{strength.phase}</p>
-                <h3>{strength.title}</h3>
-                <p>{strength.detail}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="how-body">
+            {/* One loop for the whole framework. Decorative to assistive tech:
+                the list beside it carries the same information. */}
+            <figure className="how-loop">
+              <svg viewBox="0 0 240 240" role="img" aria-label="The four steps as a loop: map, decide, make the case, ship, back to map.">
+                <circle className="how-loop-track" cx="120" cy="120" r="82" />
+                {/* Arrows point clockwise, following 01→02→03→04. */}
+                <path className="how-loop-arrow" d="M 200 62 L 208 54 L 210 65" />
+                <path className="how-loop-arrow" d="M 178 178 L 186 186 L 175 188" />
+                <path className="how-loop-arrow" d="M 62 200 L 54 208 L 65 210" />
+                <path className="how-loop-arrow" d="M 40 62 L 32 54 L 30 65" />
+                <g className="how-loop-node">
+                  <circle cx="120" cy="38" r="4" />
+                  <text x="120" y="16" textAnchor="middle">01</text>
+                </g>
+                <g className="how-loop-node">
+                  <circle cx="202" cy="120" r="4" />
+                  <text x="228" y="124" textAnchor="middle">02</text>
+                </g>
+                <g className="how-loop-node">
+                  <circle cx="120" cy="202" r="4" />
+                  <text x="120" y="230" textAnchor="middle">03</text>
+                </g>
+                <g className="how-loop-node">
+                  <circle cx="38" cy="120" r="4" />
+                  <text x="12" y="124" textAnchor="middle">04</text>
+                </g>
+                <text className="how-loop-label" x="120" y="116" textAnchor="middle">THE</text>
+                <text className="how-loop-label" x="120" y="132" textAnchor="middle">LOOP</text>
+              </svg>
+              <figcaption>Each step feeds the next. The loop restarts when delivery changes the problem.</figcaption>
+            </figure>
+            <ol className="strengths-grid">
+              {strengths.map((strength) => (
+                <li key={strength.number} className="strength-card hover-lift">
+                  <div className="strength-step">
+                    <span className="strength-number">{strength.number}</span>
+                  </div>
+                  <p className="strength-phase">{strength.phase}</p>
+                  <h3>{strength.title}</h3>
+                  <p>{strength.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
