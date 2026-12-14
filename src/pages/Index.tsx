@@ -82,7 +82,7 @@ const Index = () => {
             <div className="hero-copy">
               <div>
                 <p className="hero-statement">
-                  I turn manual, spreadsheet-shaped processes into working software. I map the process, scope the smallest version that removes the friction, then build it myself with Claude Code and Codex.
+                  Most of my work starts before anyone agrees <span className="hero-statement-accent">what the problem is.</span> I try to get a team to one clear version of it, then keep the roadmap small enough to actually ship.
                 </p>
                 <p className="hero-intro">
                   Founding PM at Platter, a B2B SaaS platform for food manufacturers and wholesalers, where I shipped an onboarding automation tool that took supplier data mapping from 1–2 weeks to minutes.
@@ -95,7 +95,6 @@ const Index = () => {
                 <div><dt>Last role</dt><dd>Founding PM, Platter</dd></div>
                 <div><dt>Shipped</dt><dd>Onboarding automation</dd></div>
                 <div><dt>Focus</dt><dd>B2B SaaS, AI workflow</dd></div>
-                <div><dt>Builds with</dt><dd>Claude Code, Codex</dd></div>
                 <div><dt>Before Product</dt><dd>10 yrs Procurement</dd></div>
               </dl>
             </div>
