@@ -93,7 +93,6 @@ const Index = () => {
               </div>
               <dl className="hero-facts">
                 <div><dt>Last role</dt><dd>Founding PM, Platter</dd></div>
-                <div><dt>Shipped</dt><dd>Onboarding automation</dd></div>
                 <div><dt>Focus</dt><dd>B2B SaaS, AI workflow</dd></div>
                 <div><dt>Before Product</dt><dd>10 yrs Procurement</dd></div>
               </dl>
