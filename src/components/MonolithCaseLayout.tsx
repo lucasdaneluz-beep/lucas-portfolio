@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import "../pages/case.css";
 
 interface Props {
   title: string;
@@ -14,7 +13,7 @@ interface Props {
 const MonolithCaseLayout = ({
   title, lede, focus, metric, tags, disclaimer, children,
 }: Props) => (
-  <div className="case">
+  <>
     <section className="case-hero-b">
       <div className="wrap">
         <h1>{title}</h1>
@@ -47,7 +46,7 @@ const MonolithCaseLayout = ({
       </div>
     </section>
 
-    <section className="cta">
+    <section className="cta" style={{ paddingTop: "clamp(64px,8vw,96px)", paddingBottom: "clamp(64px,8vw,96px)" }}>
       <div className="wrap">
         <h2><Link to="/work">← ALL WORK</Link></h2>
       </div>
@@ -65,7 +64,7 @@ const MonolithCaseLayout = ({
         </div>
       </div>
     </footer>
-  </div>
+  </>
 );
 
 export default MonolithCaseLayout;
