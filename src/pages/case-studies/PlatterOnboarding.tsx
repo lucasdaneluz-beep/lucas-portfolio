@@ -21,7 +21,7 @@ const PlatterOnboarding = () => {
       <h3>The workflow</h3>
       <p>I designed and shipped a schema-based onboarding tool that turns that work into a clear sequence: upload source files, map fields to Platter’s data model, review and fix gaps, invite the client to validate missing information, then export the completed data.</p>
 
-      <div className="cs-cards three">
+      <div className="cs-cards three" style={{ margin: "36px 0" }}>
         {[
           { step: "01", title: "Bring data together", copy: "Import CSV and Excel files from existing systems and spreadsheets." },
           { step: "02", title: "Map and review", copy: "Start from suggested field matches, then resolve missing or inconsistent values." },
@@ -34,7 +34,7 @@ const PlatterOnboarding = () => {
         ))}
       </div>
 
-      <figure>
+      <figure style={{ margin: "40px 0" }}>
         <img
           src="/platter/onboarding-mapping.svg"
           alt="Platter onboarding workspace showing suggested field mappings and their review status"
