@@ -65,4 +65,15 @@ export const caseStudies: CaseStudy[] = [
     image: "/run-your-pace/home.png",
     visualLabel: "Run5K App",
   },
+  {
+    id: "garmin-dashboard",
+    index: "06",
+    title: "Garmin Dashboard — My Stats, Easier to Find",
+    summary: "A personal dashboard with the views I need on a strip at the bottom.",
+    metric: "Live · Personal build",
+    problem: "In Garmin, I had to go into a confusing part of the app and scroll to find what I wanted.",
+    tags: ["Personal Build", "Navigation", "AI-assisted"],
+    image: "/garmin-dashboard/steps.png",
+    visualLabel: "Garmin Dashboard",
+  },
 ];

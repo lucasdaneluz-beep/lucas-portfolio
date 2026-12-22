@@ -14,6 +14,7 @@ Core strengths: Product discovery, stakeholder alignment, roadmap prioritisation
 - [Hipen Media — User Onboarding](https://lucasdaneluz.vercel.app/case-studies/hipen-media): Found why four different publisher types were all being asked the same twelve questions, then cut the flow to what each one actually needed. Outcome: 40% faster onboarding completion. Tags: Discovery, Onboarding, MVP, B2B SaaS.
 - [Westpak — Cost Optimisation](https://lucasdaneluz.vercel.app/case-studies/westpak): Ran a six vendor tender without breaking supply, by letting Operations keep their old suppliers running until the new ones had proved themselves. Outcome: 25% cost reduction. Tags: Stakeholder Management, Cost Optimisation, Supply Chain.
 - [Run Your Pace — Personal Build](https://lucasdaneluz.vercel.app/case-studies/run-your-pace): A Couch-to-5K app built because no running app let him scroll through interval timings. Live and used weekly. Tags: Personal Build, React, Side Project.
+- [Garmin Dashboard — My Stats, Easier to Find](https://lucasdaneluz.vercel.app/case-studies/garmin-dashboard): A personal dashboard with the views I need on a strip at the bottom. Outcome: live, personal build. Tags: Personal Build, Navigation, AI-assisted.
 
 ## About
 
