@@ -13,6 +13,7 @@ import HipenMedia from "./pages/case-studies/HipenMedia";
 import Westpak from "./pages/case-studies/Westpak";
 import RunYourPace from "./pages/case-studies/RunYourPace";
 import PlatterOnboarding from "./pages/case-studies/PlatterOnboarding";
+import GarminDashboard from "./pages/case-studies/GarminDashboard";
 import About from "./pages/About";
 import Work from "./pages/Work";
 import Contact from "./pages/Contact";
@@ -42,6 +43,7 @@ const App = () => (
           <Route path="/case-studies/westpak" element={<Westpak />} />
           <Route path="/case-studies/run-your-pace" element={<RunYourPace />} />
           <Route path="/case-studies/platter-onboarding" element={<PlatterOnboarding />} />
+          <Route path="/case-studies/garmin-dashboard" element={<GarminDashboard />} />
 
           <Route path="/linkedin-banners" element={<LinkedInBanners />} />
           <Route path="*" element={<NotFound />} />
