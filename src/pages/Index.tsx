@@ -217,6 +217,16 @@ const Index = () => {
             </div>
             <Link className="hero-cta secondary" to="/case-studies/run-your-pace">Explore the app →</Link>
           </div>
+          <div className="personal-build-inner">
+            <div>
+              <h2>Garmin Dashboard</h2>
+              <p>In Garmin, I had to hunt and scroll to find what I wanted. I made a personal dashboard with my views on a strip at the bottom. I set out what I needed and AI wrote the code.</p>
+            </div>
+            <div className="personal-build-visual">
+              <img src="/garmin-dashboard/steps.png" alt="Garmin Dashboard steps screen with example data" loading="lazy" decoding="async" />
+            </div>
+            <Link className="hero-cta secondary" to="/case-studies/garmin-dashboard">Explore the dashboard →</Link>
+          </div>
         </div>
       </section>
 

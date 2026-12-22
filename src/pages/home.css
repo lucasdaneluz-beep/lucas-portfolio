@@ -369,6 +369,13 @@
   border: 0;
   padding: 0;
 }
+.home .personal-build-inner + .personal-build-inner {
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--rule);
+}
+/* Equal button widths keep the two screenshots in one column. */
+.home .personal-build-inner .hero-cta { min-width: 232px; text-align: center; justify-content: center; }
 .home .personal-build-label { color: var(--ink-mute); letter-spacing: 0.11em; }
 .home .personal-build h2 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.05; letter-spacing: -0.025em; }
 
